@@ -31,3 +31,41 @@ iframe{width:100%;height:210px;border:none;margin-top:16px;padding:0}
 footer{margin:26px 0}
 a{color:inherit}
 @media(max-width:760px){main:not([hidden]){grid-template-columns:100%}section{padding:16px}select{max-width:45%;padding:8px}button{padding:10px}header{font-size:20px}}
+html{scroll-padding-top:80px}
+body{background:linear-gradient(145deg,#d6eff7,transparent 720px),#eff4f7}
+header{justify-content:flex-start;margin-bottom:8px}
+header strong{margin-right:auto}
+#network{color:#087667;letter-spacing:0}
+#links{position:sticky;top:0;z-index:1100;background:#12374a;padding:12px 18px;border-radius:16px;justify-content:space-between;margin-bottom:18px}
+#links a{color:white;text-decoration:none;font-size:14px;padding:3px 5px}
+#links a:hover,#links a:focus{color:#95f6d5;text-decoration:underline}
+#analytics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.plot{height:195px;position:relative}
+#map{height:360px;border-radius:24px;z-index:0}
+#map iframe{height:100%;margin:0}
+#insights{margin-top:18px}
+#insights p{border-left:3px solid #18af98;padding-left:12px}
+#topLink{display:inline-block;margin-top:18px}
+#sky{color:#153447}
+#sky[data-sky="wet"]{background:linear-gradient(135deg,#d2e5ed,#82acca)}
+#sky[data-sky="cloud"]{background:radial-gradient(ellipse at 96% 38%,#ffffffb0 0 16%,transparent 17%),linear-gradient(130deg,#b2dbef,#e0edf5)}
+#sky.dark{background:radial-gradient(circle at 84% 39%,#ffefc9 0 7%,transparent 7.5%),linear-gradient(120deg,#10293e,#3c507f)}
+body.night{background:#091724;color:#e1f2fc}
+.night :is(section,input,button,select){background:#152c40;color:#eef8ff}
+.night button:hover{background:#345470}
+.night #network{color:#81e1cc}
+.night .row{border-color:#345470}
+progress{width:100%;accent-color:#108574}
+#retry{margin-bottom:16px}
+#hours div{min-width:84px}
+#places button{overflow-wrap:anywhere}
+@media(max-width:760px){
+#analytics{grid-template-columns:100%}
+header strong{width:72%}
+header{gap:6px}
+#links{gap:2px;padding:10px 5px}
+#links a{font-size:12px;padding:4px 2px}
+form input{flex:1 1 60%}
+#map{height:280px}
+#sky h1{font-size:24px;overflow-wrap:anywhere}
+}

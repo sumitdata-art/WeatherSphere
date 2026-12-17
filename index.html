@@ -1,18 +1,24 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeatherSphere • sumitdata-art</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="script.js"></script>
-<body><header><strong>◉ WeatherSphere</strong><button id="units">°C / °F</button></header>
-<form><input required aria-label="City" placeholder="Search a city" maxlength="80"><button>Search</button><button type="button" id="locate">Locate me</button></form>
-<nav id="places"></nav><p role="status"></p>
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="script.js?v=2"></script>
+<body><header><strong>◉ WeatherSphere</strong><small id="network"></small><button id="theme">Dark</button><button id="units">°C / °F</button><button id="refresh">↻ Refresh</button></header>
+<nav id="links"><a href="#sky">Today</a><a href="#hourly">Hourly</a><a href="#daily">Week</a><a href="#quality">Air</a><a href="#analytics">Charts</a><a href="#map">Map</a><a href="#world">World</a></nav>
+<form><input required aria-label="City" placeholder="Search a city" maxlength="80"><button>Search</button><button type="button" id="locate">Locate me</button><button type="button" id="voice">Voice search</button></form>
+<nav id="places"></nav><p role="status"></p><button hidden id="retry">Retry</button><progress hidden aria-label="Loading"></progress>
 <main hidden>
 <section id="sky"><button id="save"></button><h1></h1><time></time><div id="temp"></div><b id="summary"></b><p id="tip"></p></section>
 <section><h2>Conditions</h2><div id="details"></div></section>
-<section class="wide"><select aria-label="Hourly metric"><option value="temperature_2m">Temperature</option><option value="relative_humidity_2m">Humidity</option><option value="precipitation_probability">Rain chance</option><option value="wind_speed_10m">Wind speed</option></select><h2>Next 24 hours</h2><div id="hours"></div></section>
-<section><h2>Seven days</h2><div id="week"></div></section>
-<div><section><h2>Air quality</h2><div id="air"></div></section><iframe title="Location map" loading="lazy"></iframe></div>
+<section id="hourly" class="wide"><select aria-label="Hourly metric"><option value="temperature_2m">Temperature</option><option value="relative_humidity_2m">Humidity</option><option value="precipitation_probability">Rain chance</option><option value="wind_speed_10m">Wind speed</option><option value="surface_pressure">Pressure</option></select><h2>Next 24 hours</h2><div id="hours"></div></section>
+<section id="daily"><h2>Seven days</h2><div id="week"></div></section>
+<div><section id="quality"><h2>Air quality</h2><div id="air"></div></section><section id="insights"><h2>Plan your day</h2><div></div></section></div>
+<div class="wide" id="analytics"><section><h2>Temperature</h2><div class="plot"><canvas aria-label="Temperature trend" id="plot0"></canvas></div></section><section><h2>Humidity</h2><div class="plot"><canvas aria-label="Humidity trend" id="plot1"></canvas></div></section><section><h2>Wind speed</h2><div class="plot"><canvas aria-label="Wind speed trend" id="plot2"></canvas></div></section><section><h2>Pressure</h2><div class="plot"><canvas aria-label="Pressure trend" id="plot3"></canvas></div></section></div>
+<div class="wide" id="map" aria-label="Location map"></div>
 <section class="wide"><h2>World weather</h2><nav id="world"></nav></section>
 </main>
-<footer>sumitdata-art · Forecast and geocoding by <a href="https://open-meteo.com/">Open-Meteo</a> · Air data by CAMS · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<a id="topLink" href="#">↑ Back to top</a><footer>sumitdata-art · Forecast and geocoding by <a href="https://open-meteo.com/">Open-Meteo</a> · Air data by CAMS · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
 </body></html>
